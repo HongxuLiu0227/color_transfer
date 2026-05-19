@@ -1,0 +1,13 @@
+max_iter: 50000
+batch_size: 64
+data_path: ./dataset/
+output_path: ./output_sy/
+model_path: ./models/
+data_step_size: 20000   #数据解码器迭代多少次会更新学习率
+color_step_size: 20000  #颜色解码器迭代多少次会更新学习率
+recon_step_size: 20000  #重建损失迭代多少次会更新学习率
+save_iter: 75000  #迭代多少次保存一次图片
+save_model: 5000  #迭代多少次保存一次模型
+
+beta1: 0.5
+beta2: 0.999  

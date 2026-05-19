@@ -1,0 +1,59 @@
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary runtime files
+*.log
+metricCal.txt
+training_log.csv
+
+# Generated outputs and miscellaneous results
+output/
+output_*/
+outputs/
+runs/
+result/
+results/
+result_others/
+
+# Full synthetic training dataset is too large for the code repository.
+dataset/
+
+# Model checkpoints and large learned artifacts
+*.pt
+*.pth
+*.ckpt
+*.onnx
+models/
+model_best/
+
+# NumPy / array artifacts generated during experiments
+*.npy
+*.npz
+
+# Archives
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.rar
