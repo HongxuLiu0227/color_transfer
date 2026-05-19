@@ -24,15 +24,14 @@
 
 ## 目录结构
 
-- `dataset/`：训练脚本使用的合成训练数据。
 - `input/`：真实可视化图像测试输入。
 - `input_sy/`：合成可视化图像测试输入。
 - `gt_colormap/`：用于评估的真实 colormap 图像。
-- `models/`：训练过程 checkpoint 和消融实验 checkpoint。
-- `model_best/`：筛选出的较优模型 checkpoint。
-- `experiments/`：保留的消融实验、评估变体和框架迁移脚本。
-- `legacy_scripts/`：一次性预处理、可视化和调试脚本。
-- `result_others/`：杂散实验结果，不属于当前整理重点。
+- `experiments/`：消融实验、评估变体和框架迁移脚本。
+- `legacy_scripts/`：早期开发中的预处理、可视化和调试工具。
+- `dataset/`：合成训练数据的默认放置目录。完整训练集体积较大，不随 Git 仓库一起跟踪。
+- `models/`：训练 checkpoint 和消融实验 checkpoint 的默认放置目录。
+- `model_best/`：最佳模型 checkpoint 的默认放置目录。
 
 ## 推荐训练方式
 
@@ -83,13 +82,33 @@ python test_v2.py --input-dir input --output-dir output_v2_debug --fine-tune-ste
 
 ## 实验脚本
 
-实验脚本统一保留在 `experiments/` 下，暂未删除：
+实验脚本统一组织在 `experiments/` 下：
 
 - `experiments/ablations/`：训练和测试消融实验脚本。
 - `experiments/evaluation_variants/`：旧的推理和评估变体。
 - `experiments/jittor/`：Jittor 框架实验版本。
 
 运行这些实验脚本时，建议从项目根目录执行，以保证旧脚本中的相对路径仍然有效。
+
+## 数据和模型权重
+
+完整训练数据和模型权重体积较大，不随 Git 仓库一起跟踪。训练或完整推理前，请将相关文件放到默认目录，或通过命令行参数指定自定义路径：
+
+- 训练数据：`dataset/`
+- 训练 checkpoint：`models/`
+- 最佳模型 checkpoint：`model_best/AutoEncoder_00050000.pt`
+
+`test_v2.py` 默认读取：
+
+```powershell
+model_best/AutoEncoder_00050000.pt
+```
+
+也可以通过参数指定其他 checkpoint：
+
+```powershell
+python test_v2.py --checkpoint path/to/checkpoint.pt
+```
 
 ## 旧脚本说明
 
@@ -98,12 +117,10 @@ python test_v2.py --input-dir input --output-dir output_v2_debug --fine-tune-ste
 - 训练：`train_v2.py`
 - 测试/推理：`test_v2.py`
 
-`legacy_scripts/` 中的脚本大多是一次性工具或调试代码，暂时保留，后续可以根据论文复现需要继续精简。
+`legacy_scripts/` 中的脚本主要来自早期预处理、可视化和调试流程。
 
-## 当前整理状态
-
-项目根目录已经尽量保留主流程相关文件；旧实验和调试脚本已移动到专门目录，便于后续判断是否删除、合并或重写。当前推荐工作流是：
+## 推荐工作流
 
 1. 使用 `train_v2.py` 训练模型。
 2. 使用 `test_v2.py` 对输入图像进行自监督微调和推理。
-3. 将消融实验脚本保留在 `experiments/` 中，作为论文实验部分的可追溯材料。
+3. 使用 `experiments/` 下的脚本进行消融实验和评估变体复现。
